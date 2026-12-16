@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Double Print — a spot-the-difference story</title>
+<meta name="description" content="The same beloved place, printed twice. Ten small things changed between prints. Find them all with a mirrored lens, a story journal, streaks, hints and a zen mode.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1>The Double Print</h1>
+      <p>Same place, printed twice — ten things quietly changed.</p>
+    </div>
+  </div>
+  <div class="hud" role="status" aria-live="polite">
+    <div class="hud-cell"><label>Score</label><strong id="score">0</strong></div>
+    <div class="hud-cell"><label>Streak</label><strong id="streak">×0</strong></div>
+    <div class="hud-cell"><label>Clock</label><strong id="clock">3:00</strong></div>
+    <div class="hud-cell remain"><label>Still hiding</label><strong id="remain">10</strong></div>
+  </div>
+</header>
+
+<nav class="scene-tabs" id="sceneTabs" aria-label="Choose a print pair"></nav>
+
+<main class="stage-wrap">
+  <section class="stage" id="stage">
+    <figure class="print-frame">
+      <figcaption><span class="print-tag">Print A</span><span class="print-name" id="nameA"></span></figcaption>
+      <canvas id="canvasA" width="600" height="450" tabindex="0"
+        aria-label="First print. Move the lens with the mouse or arrow keys, press Enter to mark a difference."></canvas>
+    </figure>
+    <div class="spine" aria-hidden="true">
+      <div class="spine-ring" id="spineRing">10</div>
+      <div class="spine-word">differences<br>between<br>prints</div>
+      <div class="pips" id="pips"></div>
+    </div>
+    <figure class="print-frame">
+      <figcaption><span class="print-tag alt">Print B</span><span class="print-name" id="nameB"></span></figcaption>
+      <canvas id="canvasB" width="600" height="450" tabindex="0"
+        aria-label="Second print. The lens mirrors onto both prints at once."></canvas>
+    </figure>
+    <canvas id="confetti" width="1280" height="560" aria-hidden="true"></canvas>
+    <div class="overlay" id="overlay" hidden>
+      <div class="overlay-card">
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayText"></p>
+        <div class="overlay-stats" id="overlayStats"></div>
+        <div class="overlay-actions">
+          <button id="overlayNext" type="button">Next print pair →</button>
+          <button id="overlayAgain" type="button" class="ghost">Replay this pair</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel journal">
+      <h2>Story journal</h2>
+      <p class="journal-hint" id="journalHint">Every difference you find tells a tiny story. Find one to begin.</p>
+      <ol id="journal"></ol>
+    </section>
+    <section class="panel controls">
+      <h2>Print room</h2>
+      <div class="btn-row">
+        <button id="hintBtn" type="button">Hint <span id="hintCount">(3)</span></button>
+        <button id="zenBtn" type="button" aria-pressed="false">Zen ∞</button>
+        <button id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+        <button id="restartBtn" type="button">Restart</button>
+        <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+      </div>
+      <label class="difficulty">Pace
+        <select id="difficulty">
+          <option value="relaxed">Relaxed · 5:00 · wide lens</option>
+          <option value="classic" selected>Classic · 3:00</option>
+          <option value="expert">Expert · 1:45 · tight lens</option>
+        </select>
+      </label>
+      <p class="keys">
+        Mouse or <kbd>←↑↓→</kbd> move the mirrored lens · <kbd>Enter</kbd> mark ·
+        <kbd>Tab</kbd> switch print · <kbd>1</kbd>–<kbd>4</kbd> scenes ·
+        <kbd>H</kbd> hint · <kbd>Z</kbd> zen · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+      </p>
+      <p class="best" id="bestLine"></p>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>Click either print where they disagree. A miss costs 5 seconds; a streak pays bonus points.</span>
+  <span id="toast" role="status" aria-live="polite"></span>
+</footer>
+
+<script src="js/primitives.js"></script>
+<script src="js/scenes-aviary-bakery.js"></script>
+<script src="js/scenes-harbor-market.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
